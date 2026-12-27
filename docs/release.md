@@ -4,7 +4,7 @@
 
 | Workflow | When | What |
 | --- | --- | --- |
-| `build.yml` | push and pull request on `main` (not for `docs/**` or `README.md` alone), or on demand | parallel jobs, NuGet on the runner's local disk: on ubuntu, a build of every target, pack and the consumer sample from the packed package (net11.0, net10.0); one job per leg on ubuntu and windows, leg Y and leg YJ of the five test projects on net11.0, and leg Y of `Styml.Yaml.Tests` on net481 (windows); then, from `main`, a preview package on Feedz once every job passed |
+| `build.yml` | push and pull request on `main` (not for `docs/**` or `README.md` alone), or on demand | parallel jobs, NuGet on the runner's local disk: on ubuntu, a build of every target, pack and the consumer sample from the packed package (net11.0, net10.0); one job per leg on ubuntu and windows, leg Y and leg YJ of the five test projects on net11.0, leg Y of `Styml.Yaml.Tests` on net481 (windows), and leg Y of `Styml.SourceGeneration.Tests` on net10.0 (ubuntu); then, from `main`, a preview package on Feedz once every job passed |
 | `publish.yml` | a tag `v*.*.*` | `aot.yml`, then tag validation, build, leg Y, pack, provenance attestation, and the push to nuget.org |
 | `aot.yml` | called by `publish.yml`, or on demand | `samples/AotSmoke` published trimmed and as Native AOT on linux-x64, warnings as errors, and run |
 
@@ -12,9 +12,9 @@ Leg Y is the writer's block default with upstream's filter (`category!=OuterLoop
 `category!=jsonoutput`; leg YJ is the JSON-compatible writer default (`STYML_TEST_WRITER=json`) with every test. Both
 run through `eng/test/run-tests.sh`.
 
-Left to the local gates before a release: the net10.0 legs, net481 for the other test projects, the Debug leg (the
-product's `Debug.Assert`s), the identity outputs (`bench/run-identity.sh`), the public API check
-(`eng/test/public-api`), and the benchmarks (`docs/benchmarks/`).
+Left to the local gates before a release: net10.0 and net481 for the other test projects, the Debug leg (the product's
+`Debug.Assert`s), the identity outputs (`bench/run-identity.sh`), the public API check (`eng/test/public-api`), and the
+benchmarks (`docs/benchmarks/`).
 
 The three `Microsoft.DotNet.*` test packages are served only by dnceng's public `dotnet-eng` feed. The repository has
 no `NuGet.config`: the workflows name nuget.org and that feed on the restore command line, and silence NuGet's
