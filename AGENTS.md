@@ -64,8 +64,8 @@ eng/test/run-tests.sh net11.0 test/Styml.Parity.Tests/Styml.Parity.Tests.csproj 
 `eng/test/run-tests.sh <tfm> [projects]` builds each project in Release and runs it with the leg's filter (trx under
 `artifacts/testresults`; `STYML_TEST_CONFIGURATION=Debug` for the product's `Debug.Assert`s). CI (`build.yml`) runs
 `eng/upstream/check`, a Release build of every target and the pack, then legs Y and YJ of the five test projects on
-net11.0 (Linux and Windows) and leg Y of `Styml.Yaml.Tests` on net481. The net10.0 legs, net481 for the other projects
-and the Debug leg are local gates (`docs/release.md`).
+net11.0 (Linux and Windows), leg Y of `Styml.Yaml.Tests` on net481 and leg Y of `Styml.SourceGeneration.Tests` on
+net10.0. net10.0 and net481 for the other projects, and the Debug leg, are local gates (`docs/release.md`).
 
 | Project | What it holds |
 |---|---|

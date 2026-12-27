@@ -75,6 +75,8 @@ jobs:
   # Leg Y: the writer's block default, upstream's filter (category!=OuterLoop&category!=failing) and
   # category!=jsonoutput. Leg YJ: the JSON-compatible writer default (STYML_TEST_WRITER=json), every test.
   # net481: the .NET Framework runtime, bound to the netstandard2.0 asset.
+  # net10.0: the net10.0 build references no package, so a netstandard2.0 library compiled against Styml must not need
+  # a newer System.Text.Encodings.Web or System.IO.Pipelines than net10.0 has in the box (NETStandardContextTests).
   test:
     name: test (${{ matrix.os }}, ${{ matrix.leg }}, ${{ matrix.tfm }})
 
@@ -87,6 +89,7 @@ jobs:
         - { os: windows-latest, leg: Y, tfm: net11.0 }
         - { os: windows-latest, leg: YJ, tfm: net11.0, writer: json }
         - { os: windows-latest, leg: Y, tfm: net481, projects: test/Styml.Yaml.Tests/Styml.Yaml.Tests.csproj }
+        - { os: ubuntu-latest, leg: Y, tfm: net10.0, projects: test/Styml.SourceGeneration.Tests/Styml.SourceGeneration.Tests.csproj }
 
     runs-on: ${{ matrix.os }}
 
